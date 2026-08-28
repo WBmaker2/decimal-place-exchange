@@ -1,0 +1,45 @@
+{
+  "name": "decimal-place-exchange",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "1, 0.1, 0.01 자리 조각을 열 개씩 교환하며 소수 자릿값을 배우는 교실용 정적 수학 앱",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:run": "vitest run",
+    "test:a11y": "vitest run tests/a11y",
+    "test:e2e": "playwright test",
+    "check:lines": "node scripts/check-file-lines.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run check:lines && npm run build && npm run test:run && npm run test:a11y && npm run test:e2e"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.27.0",
+    "@playwright/test": "^1.52.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "axe-core": "^4.10.2",
+    "eslint": "^9.27.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.2.0",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.33.0",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "vitest-axe": "^0.1.0"
+  }
+}
