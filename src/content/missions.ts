@@ -1,0 +1,130 @@
+import type { DecimalMission, ExchangeActionOption, MissionId } from "../domain/types";
+import { validateContent } from "./validateContent";
+
+export const MISSION_ORDER: readonly MissionId[] = [
+  "decimal-tenths-01",
+  "decimal-one-02",
+  "decimal-hundredths-03",
+  "decimal-compare-04",
+  "decimal-zero-05",
+  "decimal-mixed-06",
+];
+
+export const EXCHANGE_ACTIONS: readonly ExchangeActionOption[] = [
+  { id: "exchange-tenths-to-ones", action: { from: "tenths", to: "ones", count: 10 } },
+  { id: "exchange-hundredths-to-tenths", action: { from: "hundredths", to: "tenths", count: 10 } },
+];
+
+/**
+ * 검수된 고정 미션 6개. 계획 문서(2026-08-28) §4.1 fixture를 따른다.
+ * 사람 교과 검수(docs/content-review.md)가 끝나기 전까지 reviewStatus는 pending으로 유지한다.
+ */
+export const MISSIONS: readonly DecimalMission[] = [
+  {
+    id: "decimal-tenths-01",
+    starterModels: [{ ones: 0, tenths: 7, hundredths: 0, hundredthsValue: 70 }],
+    choices: [
+      { id: "choice-0-7", display: "0.7", hundredthsValue: 70 },
+      { id: "choice-0-70", display: "0.70", hundredthsValue: 70 },
+      { id: "choice-0-07", display: "0.07", hundredthsValue: 7 },
+      { id: "choice-7", display: "7", hundredthsValue: 700 },
+    ],
+    expectedValues: [70],
+    acceptedActionIds: ["choice-0-7", "choice-0-70"],
+    sourceNote: "계획 문서(2026-08-28) §4.1. 0.1 조각 일곱 개를 0.7로 읽는 표준 자리값 모형. 교사 검수 대기.",
+    reviewStatus: "pending",
+    misconceptionGuard: "0.07(백분의 일 일곱 개)과 0.7을 혼동하지 않도록, 조각이 놓인 자리 상자 위치를 함께 확인하게 한다.",
+  },
+  {
+    id: "decimal-one-02",
+    starterModels: [
+      { ones: 0, tenths: 10, hundredths: 0, hundredthsValue: 100 },
+      { ones: 1, tenths: 0, hundredths: 0, hundredthsValue: 100 },
+    ],
+    choices: [
+      { id: "choice-1", display: "1", hundredthsValue: 100 },
+      { id: "choice-0-1", display: "0.1", hundredthsValue: 10 },
+      { id: "choice-0-10", display: "0.10", hundredthsValue: 10 },
+      { id: "choice-0-01", display: "0.01", hundredthsValue: 1 },
+    ],
+    expectedValues: [100, 100],
+    acceptedActionIds: ["choice-1", "exchange-tenths-to-ones"],
+    sourceNote: "계획 문서 §4.1. 0.1 열 개를 1 한 개로 교환하고 교환 전후 값 100이 보존됨을 확인한다. 교사 검수 대기.",
+    reviewStatus: "pending",
+    misconceptionGuard: "0.10을 1과 같다고 보는 자릿수 오개념을 백분의 하나 값(10과 100) 비교로 잡아 준다.",
+  },
+  {
+    id: "decimal-hundredths-03",
+    starterModels: [{ ones: 0, tenths: 3, hundredths: 4, hundredthsValue: 34 }],
+    choices: [
+      { id: "choice-0-34", display: "0.34", hundredthsValue: 34 },
+      { id: "choice-0-43", display: "0.43", hundredthsValue: 43 },
+      { id: "choice-3-4", display: "3.4", hundredthsValue: 340 },
+      { id: "choice-3-04", display: "3.04", hundredthsValue: 304 },
+    ],
+    expectedValues: [34],
+    acceptedActionIds: ["choice-0-34"],
+    sourceNote: "계획 문서 §4.1. 0.1 세 개와 0.01 네 개의 자리 배치와 표기 일치를 확인한다. 교사 검수 대기.",
+    reviewStatus: "pending",
+    misconceptionGuard: "0.1 개수와 0.01 개수의 순서를 뒤집어 0.43으로 읽는 오개념을 자리 상자 위치 확인으로 잡아 준다.",
+  },
+  {
+    id: "decimal-compare-04",
+    starterModels: [
+      { ones: 0, tenths: 7, hundredths: 0, hundredthsValue: 70 },
+      { ones: 0, tenths: 6, hundredths: 5, hundredthsValue: 65 },
+    ],
+    choices: [
+      { id: "ev-hundredths-70-65", display: "백분의 하나 조각으로 세면 70개와 65개예요. 70이 더 커요.", hundredthsValue: 70 },
+      { id: "ev-tenths-first", display: "0.1 자리를 먼저 보면 7과 6이에요. 0.1이 하나 더 많은 쪽이 커요.", hundredthsValue: 70 },
+      { id: "ev-longer-number", display: "0.65는 숫자를 하나 더 쓰니 0.7보다 길고 커요.", hundredthsValue: 65 },
+    ],
+    expectedValues: [70, 65],
+    acceptedActionIds: ["ev-hundredths-70-65", "ev-tenths-first"],
+    sourceNote: "계획 문서 §4.1. 0.7과 0.65 비교(70 대 65)에 자리 근거를 고르고, 자릿수 오개념 선택지를 함께 제시한다. 교사 검수 대기.",
+    reviewStatus: "pending",
+    misconceptionGuard: "소수 둘째 자리 숫자가 있어서 커 보이는 오개념을 백분의 하나 값 비교(70과 65)로 잡아 준다.",
+  },
+  {
+    id: "decimal-zero-05",
+    starterModels: [{ ones: 0, tenths: 4, hundredths: 0, hundredthsValue: 40 }],
+    choices: [
+      { id: "ev-40-40", display: "둘 다 백분의 하나 조각 마흔 개예요.", hundredthsValue: 40 },
+      { id: "ev-trailing-zero", display: "0.40의 끝에 붙은 0은 0.01 조각 0개라는 뜻이에요. 값은 그대로예요.", hundredthsValue: 40 },
+      { id: "ev-longer-zero", display: "0.40이 숫자를 하나 더 쓰니 0.4보다 커요.", hundredthsValue: 40 },
+    ],
+    expectedValues: [40, 40],
+    acceptedActionIds: ["ev-40-40", "ev-trailing-zero"],
+    sourceNote: "계획 문서 §4.1. 0.4와 0.40이 백분의 하나 값 40으로 같음을 다룬다. 교사 검수 대기.",
+    reviewStatus: "pending",
+    misconceptionGuard: "뒤에 0이 붙으면 커진다는 오개념을 백분의 하나 값 40 동일로 잡아 준다.",
+  },
+  {
+    id: "decimal-mixed-06",
+    starterModels: [
+      { ones: 1, tenths: 2, hundredths: 0, hundredthsValue: 120 },
+      { ones: 1, tenths: 0, hundredths: 2, hundredthsValue: 102 },
+      { ones: 1, tenths: 2, hundredths: 0, hundredthsValue: 120 },
+    ],
+    choices: [
+      { id: "card-1-2", display: "1.2", hundredthsValue: 120 },
+      { id: "card-1-02", display: "1.02", hundredthsValue: 102 },
+      { id: "card-1-20", display: "1.20", hundredthsValue: 120 },
+    ],
+    expectedValues: [120, 102, 120],
+    acceptedActionIds: [
+      "order:card-1-02/card-1-2/card-1-20",
+      "order:card-1-02/card-1-20/card-1-2",
+      "equal-pair:card-1-2/card-1-20",
+    ],
+    sourceNote: "계획 문서 §4.1. 1.02 < 1.2 = 1.20 순서와 같은 값 짝을 자리 근거로 확인한다. 1.2와 1.20은 어떤 것을 먼저 써도 인정한다. 교사 검수 대기.",
+    reviewStatus: "pending",
+    misconceptionGuard: "1.02를 1.2보다 크게 읽는 오개념을 백분의 하나 값(102와 120) 비교로 잡아 준다.",
+  },
+];
+
+// 잘못된 콘텐츠는 앱 시작과 빌드 자체를 중단시킨다(계획 §7.2).
+const selfCheck = validateContent(MISSIONS, EXCHANGE_ACTIONS);
+if (!selfCheck.ok) {
+  throw new Error(`검수되지 않은 미션 콘텐츠입니다:\n${selfCheck.errors.join("\n")}`);
+}
