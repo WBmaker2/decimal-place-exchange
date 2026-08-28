@@ -87,7 +87,10 @@ export const MISSIONS: readonly DecimalMission[] = [
   },
   {
     id: "decimal-zero-05",
-    starterModels: [{ ones: 0, tenths: 4, hundredths: 0, hundredthsValue: 40 }],
+    starterModels: [
+      { ones: 0, tenths: 4, hundredths: 0, hundredthsValue: 40 },
+      { ones: 0, tenths: 4, hundredths: 0, hundredthsValue: 40 },
+    ],
     choices: [
       { id: "ev-40-40", display: "둘 다 백분의 하나 조각 마흔 개예요.", hundredthsValue: 40 },
       { id: "ev-trailing-zero", display: "0.40의 끝에 붙은 0은 0.01 조각 0개라는 뜻이에요. 값은 그대로예요.", hundredthsValue: 40 },
