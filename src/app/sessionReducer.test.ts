@@ -185,11 +185,15 @@ describe("오래된 응답과 알 수 없는 행동 무시", () => {
 
 describe("뒤로 가기와 다시 하기", () => {
   it("BACK은 직전 단계로 가고 이미 제출한 응답을 보존한다", () => {
-    let state = completeAll(started());
-    state = sessionReducer(state, { type: "GO_BACK", revision: state.revision });
+    let state = started();
+    for (let index = 0; index < 5; index += 1) {
+      state = advance(submit(state, state.flowIndex, CORRECT_BY_FLOW[index]));
+    }
     expect(state.step).toBe("EQUIVALENCE");
-    expect(state.missionIndex).toBe(5);
-    expect(state.flowIndex).toBe(6);
+    state = sessionReducer(state, { type: "GO_BACK", revision: state.revision });
+    expect(state.step).toBe("COMPARE");
+    expect(state.missionIndex).toBe(3);
+    expect(state.flowIndex).toBe(4);
     expect(state.results[0]?.status).toBe("accepted");
     expect(state.results[3]?.attempts).toHaveLength(1);
   });
