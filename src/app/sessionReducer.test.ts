@@ -23,10 +23,11 @@ function started(): SessionState {
 
 function submit(state: SessionState, flowIndex: number, response: LearnerResponse): SessionState {
   const missionIndex = FLOW_STATIONS[flowIndex]?.missionIndex ?? -1;
+  const missionId = missionIndex >= 0 ? MISSIONS[missionIndex].id : "decimal-tenths-01";
   return sessionReducer(state, {
     type: "SUBMIT_RESPONSE",
     flowIndex,
-    missionId: MISSIONS[missionIndex].id,
+    missionId,
     response,
     revision: state.revision,
   });
