@@ -10,6 +10,14 @@ export interface UpdateEntry {
 export const UPDATE_HISTORY: readonly UpdateEntry[] = [
   {
     date: "2026-08-29",
+    title: "첫 공개 배포",
+    details: [
+      "교실에서 바로 쓸 수 있게 웹 주소가 생겼어요.",
+      "375px 화면에서도 여섯 미션을 모두 마칠 수 있는지 확인했어요.",
+    ],
+  },
+  {
+    date: "2026-08-29",
     title: "앱 첫 구현",
     details: ["여섯 개 미션과 학습 화면을 만들었어요.", "마우스·터치·키보드로 똑같이 쓸 수 있어요."],
   },

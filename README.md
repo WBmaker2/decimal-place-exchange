@@ -32,6 +32,14 @@ npm run verify       # 위 전부
 - [교과 검수](./docs/content-review.md) — 사람 검수 상태와 기준
 - [이미지 권리 장부](./docs/image-rights-ledger.md) — 생성 자산 추적
 - [수용 체크리스트](./docs/qa/acceptance-checklist.md)
+- [출시 증거](./docs/release-evidence.md) — 배포 URL과 공개 앱 검증 기록
+
+## 배포
+
+main에 푸시하면 GitHub Actions가 빌드해 GitHub Pages에 배포합니다:
+https://wbmaker2.github.io/decimal-place-exchange/
+
+라이브 URL 검증은 `node scripts/verify-live.mjs`로 재실행할 수 있습니다.
 
 ## 경계
 
