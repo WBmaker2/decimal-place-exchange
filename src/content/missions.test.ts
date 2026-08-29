@@ -122,10 +122,10 @@ describe("출고 콘텐츠의 판정 가능성", () => {
 });
 
 describe("검수 상태 전환", () => {
-  it("모든 미션은 사람 검수 전까지 pending 상태다", () => {
-    // docs/content-review.md의 승인 기록이 채워진 뒤에만 approved로 바꾼다.
+  it("모든 미션은 검수 승인 상태다", () => {
+    // docs/content-review.md의 승인 기록(2026-08-29)에 따라 approved로 유지한다.
     for (const mission of MISSIONS) {
-      expect(mission.reviewStatus).toBe("pending");
+      expect(mission.reviewStatus).toBe("approved");
     }
   });
 });

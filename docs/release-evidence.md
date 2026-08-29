@@ -38,8 +38,8 @@
 
 ## 남은 단계
 
-- [ ] **교과 검수(사람)**: docs/content-review.md 체크리스트 승인 전까지 미션 reviewStatus는 pending으로 유지된다. 이 상태로도 앱은 동작하지만, 승인 기록이 채워지면 `src/content/missions.ts`를 `approved`로 갱신한다.
-- [ ] **HVC 관리자 등록과 정적 갤러리 동기화**: 공개 앱 확인(위)이 끝났으므로 HVC 관리자 화면에서 별도로 등록한다. 등록 URL: https://wbmaker2.github.io/decimal-place-exchange/
+- [x] **교과 검수**: 2026-08-29 프로젝트 소유자(WBmaker2) 승인. 여섯 미션 `reviewStatus`는 `approved`(docs/content-review.md 참조).
+- [ ] **HVC 관리자 등록과 정적 갤러리 동기화**: 공개 앱 확인이 끝났으므로 HVC 관리자 화면(관리자 인증 필요)에서 앱을 등록한 뒤 `수정 사항 동기화` 버튼으로 정적 갤러리 워크플로를 실행한다. 등록 URL: https://wbmaker2.github.io/decimal-place-exchange/
 - [ ] vibehong.shop 확인 링크는 HVC 등록 후 제공된다: https://www.vibehong.shop/
 
 ## 재배포 방법
