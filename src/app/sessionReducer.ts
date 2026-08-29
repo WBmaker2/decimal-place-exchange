@@ -101,14 +101,15 @@ function replaceResult(state: SessionState, flowIndex: number, result: StationRe
 /** 현재 단계의 미션에 대한 학생 응답을 판정해 기록한다. */
 function handleSubmit(state: SessionState, action: Extract<SessionAction, { type: "SUBMIT_RESPONSE" }>): SessionState {
   if (!guard(state, action.flowIndex, action.revision)) return state;
-  if (state.awaitingFeedback) return state;
   const spec = stationAt(state);
   if (!spec) return state; // INTRO나 REPORT에서는 응답을 받지 않는다(완료 뒤 수정 금지).
   const mission = missionOfStation(spec);
   if (mission.id !== action.missionId) return state;
+  const existing = resultAt(state, state.flowIndex);
+  if (existing?.status === "accepted") return state; // 완료한 단계의 답은 바꾸지 못한다.
+  if (state.awaitingFeedback) return state;
 
   const evaluation = evaluateResponse(mission, action.response);
-  const existing = resultAt(state, state.flowIndex);
   const attempts = [...(existing?.attempts ?? []), { response: action.response, evaluation }];
   if (attempts.length > 2) return state; // 수정 기회는 한 번뿐이다.
 

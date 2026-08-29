@@ -68,7 +68,7 @@ export function App() {
           <EntranceScreen onStart={() => dispatch({ type: "START" })} headingRef={headingRef} />
         )}
         {inSession && state.step !== "REPORT" && (
-          <ExchangeWorkbench state={state} dispatch={dispatch} headingRef={headingRef} />
+          <ExchangeWorkbench key={state.flowIndex} state={state} dispatch={dispatch} headingRef={headingRef} />
         )}
         {state.step === "REPORT" && <LearningReport state={state} headingRef={headingRef} />}
       </main>

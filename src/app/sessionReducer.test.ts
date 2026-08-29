@@ -142,6 +142,17 @@ describe("응답 제출과 피드백 잠금", () => {
     state = submit(state, 0, { kind: "choice", choiceId: "choice-0-70" });
     expect(state).toBe(locked);
   });
+
+  it("완료(accepted)한 단계를 다시 제출해도 결과가 바뀌지 않는다", () => {
+    let state = started();
+    state = submit(state, 0, CORRECT_BY_FLOW[0]);
+    state = advance(state);
+    state = sessionReducer(state, { type: "GO_BACK", revision: state.revision });
+    const locked = state;
+    state = submit(state, 0, { kind: "choice", choiceId: "choice-0-07" });
+    expect(state).toBe(locked);
+    expect(state.results[0]?.status).toBe("accepted");
+  });
 });
 
 describe("오래된 응답과 알 수 없는 행동 무시", () => {

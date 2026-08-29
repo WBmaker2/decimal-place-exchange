@@ -120,6 +120,19 @@ export function compareDecimals(a: number, b: number): Comparison {
   return "equal";
 }
 
+/** integer hundredths를 소수 표기로 바꾼다(70→"0.7", 102→"1.02", 40→"0.4"). */
+export function formatDecimal(value: number): string {
+  if (!Number.isInteger(value) || value < 0 || value > 999) {
+    throw new TypeError(`표기할 값은 0~999의 정수 hundredths여야 합니다: ${String(value)}`);
+  }
+  const ones = Math.floor(value / 100);
+  const tenths = Math.floor((value % 100) / 10);
+  const hundredths = value % 10;
+  if (hundredths === 0 && tenths === 0) return String(ones);
+  if (hundredths === 0) return `${ones}.${tenths}`;
+  return `${ones}.${tenths}${hundredths}`;
+}
+
 const rejected = (
   mission: DecimalMission,
   evidenceKeys: readonly string[],
