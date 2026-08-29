@@ -10,7 +10,7 @@ import "./print.css";
 interface LearningReportProps {
   readonly state: SessionState;
   readonly headingRef: Ref<HTMLHeadingElement>;
-  readonly dispatch: (action: SessionAction) => void;
+  readonly dispatch?: (action: SessionAction) => void;
 }
 
 interface MissionStation {
@@ -133,7 +133,7 @@ export function LearningReport({ state, headingRef, dispatch }: LearningReportPr
           variant="primary"
           onClick={() => {
             setRestartOpen(false);
-            dispatch({ type: "RESTART_CONFIRMED" });
+            dispatch?.({ type: "RESTART_CONFIRMED" });
           }}
         >
           네, 처음부터 할게요
