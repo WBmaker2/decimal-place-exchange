@@ -9,6 +9,7 @@ describe("입구 화면", () => {
   it("학습 목표와 진행 방법을 한 문장씩 안내한다", () => {
     render(<EntranceScreen onStart={() => {}} headingRef={createRef()} />);
     expect(screen.getByRole("heading", { level: 1, name: "소수 자리 교환소" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "밝은 교환 창구와 크기·무늬가 다른 조각을 담은 세 개의 자리 상자 그림" })).toBeInTheDocument();
     expect(screen.getByText("0.1 조각 열 개가 1이 되어요.")).toBeInTheDocument();
     expect(screen.getByText("0.01 조각 열 개가 0.1이 되어요.")).toBeInTheDocument();
     expect(screen.getByText("같은 값을 다른 모양으로 쓸 수 있어요.")).toBeInTheDocument();

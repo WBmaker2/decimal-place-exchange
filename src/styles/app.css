@@ -101,6 +101,15 @@ h1:focus {
   font-weight: 600;
 }
 
+.entrance-illustration {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-brand-soft);
+  display: block;
+}
+
 .notice {
   background: var(--color-brand-soft);
   border-radius: 10px;

@@ -1,6 +1,7 @@
 import type { Ref } from "react";
 import { ActionButton } from "../../components/ActionButton";
 import { MISSIONS, MISSION_TITLES } from "../../content/missions";
+import counterAsset from "../../assets/generated/decimal-exchange-counter.webp";
 
 interface EntranceScreenProps {
   readonly onStart: () => void;
@@ -13,6 +14,13 @@ export function EntranceScreen({ onStart, headingRef }: EntranceScreenProps) {
       <h1 id="entrance-heading" ref={headingRef} tabIndex={-1}>
         소수 자리 교환소
       </h1>
+      <img
+        src={counterAsset}
+        alt="밝은 교환 창구와 크기·무늬가 다른 조각을 담은 세 개의 자리 상자 그림"
+        className="entrance-illustration"
+        width={1200}
+        height={630}
+      />
       <p className="lead">1, 0.1, 0.01 조각을 열 개씩 바꿔 가며 소수 값을 배우는 곳이에요.</p>
 
       <h2>배울 내용</h2>
