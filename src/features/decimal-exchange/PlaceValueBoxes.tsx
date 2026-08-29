@@ -34,12 +34,11 @@ function PieceVisual({ kind }: { readonly kind: PieceKind }) {
 
 interface PieceButtonProps {
   readonly kind: PieceKind;
-  readonly pieceId: string;
   readonly selected?: boolean;
   readonly onToggle?: () => void;
 }
 
-export function PieceButton({ kind, pieceId, selected = false, onToggle }: PieceButtonProps) {
+export function PieceButton({ kind, selected = false, onToggle }: PieceButtonProps) {
   return (
     <button
       type="button"

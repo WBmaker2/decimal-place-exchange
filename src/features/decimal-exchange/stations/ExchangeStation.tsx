@@ -32,7 +32,6 @@ export function ExchangeStation({ onSubmit }: ExchangeStationProps) {
           <PieceButton
             key={pieceId}
             kind="tenths"
-            pieceId={pieceId}
             selected={selected.has(pieceId)}
             onToggle={() => toggle(pieceId)}
           />

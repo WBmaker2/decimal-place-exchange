@@ -50,7 +50,6 @@ export function ComposeStation({ mission, onSubmit }: ComposeStationProps) {
           <PieceButton
             key={pieceId}
             kind={kindOf(pieceId)}
-            pieceId={pieceId}
             selected={selectedPieceId === pieceId}
             onToggle={() => setSelectedPieceId((previous) => (previous === pieceId ? null : pieceId))}
           />
@@ -74,13 +73,13 @@ export function ComposeStation({ mission, onSubmit }: ComposeStationProps) {
       <div className="place-boxes">
         <PlaceBox kind="tenths">
           {placedTenths.map(([pieceId]) => (
-            <PieceButton key={pieceId} kind={kindOf(pieceId)} pieceId={pieceId} onToggle={() => returnToTray(pieceId)} />
+            <PieceButton key={pieceId} kind={kindOf(pieceId)} onToggle={() => returnToTray(pieceId)} />
           ))}
           {placedTenths.length === 0 && <span className="place-box-empty">조각 0개</span>}
         </PlaceBox>
         <PlaceBox kind="hundredths">
           {placedHundredths.map(([pieceId]) => (
-            <PieceButton key={pieceId} kind={kindOf(pieceId)} pieceId={pieceId} onToggle={() => returnToTray(pieceId)} />
+            <PieceButton key={pieceId} kind={kindOf(pieceId)} onToggle={() => returnToTray(pieceId)} />
           ))}
           {placedHundredths.length === 0 && <span className="place-box-empty">조각 0개</span>}
         </PlaceBox>
