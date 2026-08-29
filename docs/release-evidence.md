@@ -41,6 +41,7 @@
 - [x] **교과 검수**: 2026-08-29 프로젝트 소유자(WBmaker2) 승인. 여섯 미션 `reviewStatus`는 `approved`(docs/content-review.md 참조).
 - [x] **HVC 관리자 등록과 정적 갤러리 동기화**(2026-08-29): HVC 관리자 작업실에서 앱 등록(태그: 수학·소수·자릿값, 과목 수학, 학년 초등 3~4학년) 후 `수정 사항 동기화` 실행. 동기화 워크플로 run 33227878240 성공 — 정적 스냅샷 110개 앱으로 갱신·커밋(`21a3d28`)·운영 배포·앱 수 일치까지 확인.
 - [x] **vibehong.shop 반영 확인**: 홈 화면과 앱 상세 페이지(https://www.vibehong.shop/apps/decimal-place-exchange-04f330d5-4f20-462f-b500-f003d872865c, HTTP 200)에 노출, sitemap 포함.
+- [x] **갤러리 썸네일 등록**(2026-08-29): 앱에 `og:image`와 고정 썸네일 자산(`public/thumbnail.webp`, 커밋 `4d82ef2`)을 추가한 뒤, HVC 관리자 작업실에서 썸네일 URL로 등록하고 동기화(run 33228561080 성공). 운영 썸네일 https://www.vibehong.shop/app-thumbnails/04f330d5-4f20-462f-b500-f003d872865c.webp (HTTP 200, image/webp) — 홈·상세 페이지 카드에서 노출 확인.
 
 ## 재배포 방법
 
