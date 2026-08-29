@@ -130,7 +130,7 @@ async function completeSession(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe("런타임 경계", () => {
-  it("전체 학습 흐름에서 외부 요청과 브라우저 저장이 0건이다", async ({}) => {
+  it("전체 학습 흐름에서 외부 요청과 브라우저 저장이 0건이다", async () => {
     installBoundaries();
     const user = userEvent.setup();
     render(<App />);
