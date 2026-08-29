@@ -70,7 +70,7 @@ export function App() {
         {inSession && state.step !== "REPORT" && (
           <ExchangeWorkbench key={state.flowIndex} state={state} dispatch={dispatch} headingRef={headingRef} />
         )}
-        {state.step === "REPORT" && <LearningReport state={state} headingRef={headingRef} />}
+        {state.step === "REPORT" && <LearningReport state={state} headingRef={headingRef} dispatch={dispatch} />}
       </main>
 
       <UpdateHistoryDialog open={historyOpen} onClose={() => setHistoryOpen(false)} />
