@@ -10,6 +10,16 @@ export const MISSION_ORDER: readonly MissionId[] = [
   "decimal-mixed-06",
 ];
 
+/** 화면에 보여 줄 미션 제목(어린이용). */
+export const MISSION_TITLES: Readonly<Record<MissionId, string>> = {
+  "decimal-tenths-01": "0.1 조각 관찰하고 값 쓰기",
+  "decimal-one-02": "0.1 열 개를 1로 교환",
+  "decimal-hundredths-03": "0.34 만들기",
+  "decimal-compare-04": "0.7과 0.65 비교하기",
+  "decimal-zero-05": "0.4와 0.40 같은 값 찾기",
+  "decimal-mixed-06": "1.2, 1.02, 1.20 순서와 짝",
+};
+
 export const EXCHANGE_ACTIONS: readonly ExchangeActionOption[] = [
   { id: "exchange-tenths-to-ones", action: { from: "tenths", to: "ones", count: 10 } },
   { id: "exchange-hundredths-to-tenths", action: { from: "hundredths", to: "tenths", count: 10 } },

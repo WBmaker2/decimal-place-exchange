@@ -1,0 +1,201 @@
+/* 기본 레이아웃과 공용 컴포넌트. 본문 16px 이상, 줄 간격 1.6 이상, 터치 목표 44px 이상. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: var(--font-body);
+  line-height: var(--leading);
+}
+
+.app-root {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+:focus-visible,
+.action-button:focus-visible,
+h1:focus {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.app-brand {
+  font-weight: 800;
+  color: var(--color-brand);
+  margin: 0;
+}
+
+.app-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accessibility-toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.action-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--color-brand);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
+.action-button--primary {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.action-button--secondary {
+  background: var(--color-surface);
+}
+
+.action-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.screen {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.screen h1 {
+  margin-top: 0;
+  color: var(--color-brand);
+}
+
+.screen h1:focus {
+  outline: var(--focus-ring);
+  outline-offset: 6px;
+}
+
+.lead {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.notice {
+  background: var(--color-brand-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.mission-title {
+  font-weight: 800;
+  color: var(--color-ink-soft);
+}
+
+.screen-footer {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.progress-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 10px 14px;
+  background: var(--color-surface);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  font-size: 0.9em;
+}
+
+.progress-steps li {
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+
+.progress-steps li[aria-current="step"] {
+  color: var(--color-brand);
+  font-weight: 800;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(37, 49, 60, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.modal-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 560px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 20px;
+}
+
+.modal-card:focus {
+  outline: var(--focus-ring);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-head h2 {
+  margin: 0;
+  color: var(--color-brand);
+}
+
+.update-list {
+  padding-left: 18px;
+}
+
+.update-date {
+  margin: 8px 0 2px;
+  font-weight: 700;
+}
+
+.report-list {
+  padding-left: 18px;
+}
+
+.report-list li {
+  margin-bottom: 10px;
+}
+
+.report-list strong {
+  display: block;
+}

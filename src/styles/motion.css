@@ -1,0 +1,65 @@
+/* 필수 다음 행동 두 개에만 쓰는 맥박 애니메이션(계획 §10).
+   축소 모션에서는 제거하고 3px 고정 외곽선과 "필수" 배지로 대체한다. */
+
+@keyframes gi-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 93, 80, 0.55);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(47, 93, 80, 0);
+    transform: scale(1.03);
+  }
+}
+
+.gi-pulse {
+  animation: gi-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gi-pulse {
+    animation: none;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .gi-pulse::after {
+    content: "필수";
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #241a02;
+    font-size: 0.8em;
+    font-weight: 800;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 학생이 "모션 줄이기" 버튼을 직접 켠 경우에도 같은 대체를 적용한다. */
+.app-root.reduce-motion .gi-pulse {
+  animation: none;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.app-root.reduce-motion .gi-pulse::after {
+  content: "필수";
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #241a02;
+  font-size: 0.8em;
+  font-weight: 800;
+}

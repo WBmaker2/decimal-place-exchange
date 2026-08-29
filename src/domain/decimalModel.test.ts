@@ -117,12 +117,14 @@ describe("열 개 교환 8건", () => {
       count: 10,
     });
     expect(dispatched.after).toEqual({ ones: 1, tenths: 0, hundredths: 0 });
-    expect(() =>
-      exchangePlacePieces({ ones: 0, tenths: 10, hundredths: 0 }, { from: "tenths", to: "hundredths", count: 10 }),
-    ).toThrow();
-    expect(() =>
-      exchangePlacePieces({ ones: 0, tenths: 10, hundredths: 0 }, { from: "tenths", to: "ones", count: 5 as 10 }),
-    ).toThrow();
+    const wrongDirection = { from: "hundredths", to: "ones", count: 10 } as unknown as Parameters<
+      typeof exchangePlacePieces
+    >[1];
+    expect(() => exchangePlacePieces({ ones: 0, tenths: 10, hundredths: 0 }, wrongDirection)).toThrow();
+    const wrongCount = { from: "tenths", to: "ones", count: 5 } as unknown as Parameters<
+      typeof exchangePlacePieces
+    >[1];
+    expect(() => exchangePlacePieces({ ones: 0, tenths: 10, hundredths: 0 }, wrongCount)).toThrow();
     expect(() =>
       exchangePlacePieces({ ones: 0, tenths: 0, hundredths: 10 }, { from: "tenths", to: "ones", count: 10 }),
     ).toThrow();

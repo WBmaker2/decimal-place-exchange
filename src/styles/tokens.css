@@ -1,0 +1,38 @@
+/* 밝은 교실용 라이트 모드 토큰(계획 §10). 다크 모드는 의도적으로 제공하지 않는다. */
+:root {
+  --color-bg: #fdf8ef;
+  --color-surface: #ffffff;
+  --color-ink: #25313c;
+  --color-ink-soft: #55636f;
+  --color-brand: #2f5d50;
+  --color-brand-soft: #e3f0ea;
+  --color-accent: #e0a428;
+  --color-danger: #b3402f;
+  --color-ok: #2e7d4f;
+  --color-focus: #1d4ed8;
+
+  /* 자리 조각은 색·크기·무늬·라벨로 함께 구분한다(색만으로 구분 금지). */
+  --piece-ones-bg: #2f5d50;
+  --piece-ones-ink: #ffffff;
+  --piece-tenths-bg: #f3c95f;
+  --piece-tenths-ink: #4a3a08;
+  --piece-hundredths-bg: #bcdcd2;
+  --piece-hundredths-ink: #1e3f35;
+
+  --font-body: 17px;
+  --leading: 1.6;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(37, 49, 60, 0.12);
+  --focus-ring: 3px solid var(--color-focus);
+}
+
+.app-root.large-text {
+  font-size: 1.25rem;
+}
+
+.app-root.reduce-motion *,
+.app-root.reduce-motion *::before,
+.app-root.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}

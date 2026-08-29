@@ -107,7 +107,7 @@ describe("validateContent", () => {
     const result = validateContent(
       broken((missions) => {
         const mission = missions[4];
-        mission.choices = [mission.choices[0], { ...mission.choices[1], id: mission.choices[0].id }];
+        missions[4] = { ...mission, choices: [mission.choices[0], { ...mission.choices[1], id: mission.choices[0].id }] };
       }),
       EXCHANGE_ACTIONS,
     );
@@ -154,8 +154,8 @@ describe("validateContent", () => {
   it("복수 해법을 제공하는 미션이 하나도 없으면 실패한다", () => {
     const result = validateContent(
       broken((missions) => {
-        for (const mission of missions) {
-          mission.acceptedActionIds = mission.acceptedActionIds.slice(0, 1);
+        for (const [index, mission] of missions.entries()) {
+          missions[index] = { ...mission, acceptedActionIds: mission.acceptedActionIds.slice(0, 1) };
         }
       }),
       EXCHANGE_ACTIONS,

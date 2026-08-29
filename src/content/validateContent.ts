@@ -1,4 +1,4 @@
-import type { DecimalChoice, DecimalMission, ExchangeActionOption } from "../domain/types";
+import type { DecimalMission, ExchangeActionOption } from "../domain/types";
 
 export interface ContentValidation {
   readonly ok: boolean;
