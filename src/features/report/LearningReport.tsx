@@ -88,6 +88,26 @@ export function LearningReport({ state, headingRef, dispatch }: LearningReportPr
         이 활동은 기록을 저장하지 않아요. 새로고침하면 이 화면도 사라져요. 인쇄해서 남길 수 있어요.
       </p>
 
+      <section className="takeaway-card" aria-labelledby="takeaway-heading">
+        <p className="eyebrow">오늘의 핵심</p>
+        <h2 id="takeaway-heading">오늘 발견한 것</h2>
+        <div className="takeaway-grid">
+          <article>
+            <span className="takeaway-number" aria-hidden="true">01</span>
+            <p className="takeaway-copy">0.1 열 개는 1 한 개와 같은 값이에요.</p>
+          </article>
+          <article>
+            <span className="takeaway-number" aria-hidden="true">02</span>
+            <p className="takeaway-copy">0.01 열 개는 0.1 한 개와 같은 값이에요.</p>
+          </article>
+          <article>
+            <span className="takeaway-number" aria-hidden="true">03</span>
+            <p className="takeaway-copy">0.4와 0.40은 표기는 달라도 값은 같아요.</p>
+          </article>
+        </div>
+        <p className="next-step"><strong>다음에 해 볼 일</strong> 조각을 먼저 세고, 그 자리를 소수로 읽어 보세요.</p>
+      </section>
+
       <ol className="report-list" aria-label="미션별 기록">
         {records.map((record) => {
           const mission = MISSIONS.find((item) => item.id === record.missionId);

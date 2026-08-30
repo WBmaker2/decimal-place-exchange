@@ -22,8 +22,8 @@ export function CompareStation({ mission, onSubmit }: CompareStationProps) {
   const [evidenceIds, setEvidenceIds] = useState<ReadonlySet<string>>(new Set());
 
   const options: readonly RelationOption[] = [
-    { comparison: "greater", label: `${formatDecimal(left.hundredthsValue)}가 더 커요` },
-    { comparison: "less", label: `${formatDecimal(right.hundredthsValue)}가 더 커요` },
+    { comparison: "greater", label: `${mission.originalDisplays[0] ?? formatDecimal(left.hundredthsValue)}가 더 커요` },
+    { comparison: "less", label: `${mission.originalDisplays[1] ?? formatDecimal(right.hundredthsValue)}가 더 커요` },
     { comparison: "equal", label: "둘은 같아요" },
   ];
 
@@ -44,7 +44,7 @@ export function CompareStation({ mission, onSubmit }: CompareStationProps) {
         {[left, right].map((model, index) => (
           <div key={index} role="group" aria-label={index === 0 ? "왼쪽 값" : "오른쪽 값"} className="model-card">
             <ReadOnlyBoxes model={model} />
-            <p className="model-display">{formatDecimal(model.hundredthsValue)}</p>
+            <p className="model-display">{mission.originalDisplays[index] ?? formatDecimal(model.hundredthsValue)}</p>
           </div>
         ))}
       </div>

@@ -53,6 +53,9 @@ export function OrderPairStation({ mission, onSubmit }: OrderPairStationProps) {
         <p className="phase-hint">값이 같은 두 장을 골라요. ({equalIds.size}/2)</p>
       ) : (
         <div className="order-panel">
+          <p className="pair-summary">
+            같은 값 짝: {mission.choices.filter((choice) => equalIds.has(choice.id)).map((choice) => choice.display).join(" = ")}
+          </p>
           <p className="phase-hint">작은 값부터 차례로 눌러요. ({orderedIds.length}/{mission.choices.length})</p>
           <ol aria-label="누른 순서">
             {orderedIds.map((choiceId) => {

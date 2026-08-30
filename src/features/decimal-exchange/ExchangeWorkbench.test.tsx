@@ -112,6 +112,8 @@ describe("열 개 교환 단계(decimal-one-02 교환)", () => {
     await user.click(pieces[9]);
     expect(exchange).toBeEnabled();
     expect(pieces[0]).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("교환 전")).toBeInTheDocument();
+    expect(screen.getByText("교환 후")).toBeInTheDocument();
   });
 
   it("교환하면 값 보존 피드백을 보고 다음으로 넘어간다", async () => {
@@ -220,11 +222,18 @@ describe("크기 비교 단계(decimal-compare-04)", () => {
     const feedback = screen.getByRole("status");
     expect(feedback).toHaveTextContent("맞았어요");
     expect(feedback).toHaveTextContent("0.1 자리");
+    expect(screen.getByRole("heading", { name: "맞았어요!" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "다음 단계로" }));
   });
 });
 
 describe("같은 값 찾기 단계(decimal-zero-05)", () => {
+  it("0.4와 0.40의 원래 표기를 각각 보여 준다", () => {
+    renderStation(stateAt(5));
+    expect(screen.getByRole("group", { name: "왼쪽 값" })).toHaveTextContent("0.4");
+    expect(screen.getByRole("group", { name: "오른쪽 값" })).toHaveTextContent("0.40");
+  });
+
   it("0.4와 0.40을 같다고 판단해 근거와 함께 제출한다", async () => {
     const user = userEvent.setup();
     const { dispatch } = renderStation(stateAt(5));
@@ -248,6 +257,7 @@ describe("순서와 짝 단계(decimal-mixed-06)", () => {
     await user.click(within(cards).getByRole("button", { name: /1\.2$/ }));
     await user.click(within(cards).getByRole("button", { name: /1\.20$/ }));
     await user.click(screen.getByRole("button", { name: "작은 값부터 순서 정하기" }));
+    expect(screen.getByText(/같은 값 짝.*1\.2.*1\.20/)).toBeInTheDocument();
     await user.click(within(cards).getByRole("button", { name: /1\.02$/ }));
     await user.click(within(cards).getByRole("button", { name: /1\.2$/ }));
     await user.click(within(cards).getByRole("button", { name: /1\.20$/ }));

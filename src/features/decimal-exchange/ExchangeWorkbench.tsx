@@ -63,16 +63,20 @@ export function ExchangeWorkbench({ state, dispatch, headingRef }: ExchangeWorkb
 
   return (
     <section className="screen workbench" aria-labelledby="workbench-heading">
-      <h1 id="workbench-heading" ref={headingRef} tabIndex={-1}>
-        {STEP_LABELS[spec.step]}
-      </h1>
-      <p className="mission-title">
-        미션 {spec.missionIndex + 1}. {MISSION_TITLES[mission.id]}
-      </p>
+      <div className="workbench-heading-row">
+        <div>
+          <p className="eyebrow">미션 {spec.missionIndex + 1} / 6</p>
+          <h1 id="workbench-heading" ref={headingRef} tabIndex={-1}>
+            {STEP_LABELS[spec.step]}
+          </h1>
+          <p className="mission-title">{MISSION_TITLES[mission.id]}</p>
+        </div>
+        <span className="station-status">{state.awaitingFeedback || terminal ? "확인할 차례" : "지금 해 볼 차례"}</span>
+      </div>
 
       {!terminal && !state.awaitingFeedback && (
         <>
-          <p className="station-prompt">{stationPrompt(mission.id, spec.step)}</p>
+          <p className="station-prompt"><span className="prompt-label">지금 할 일</span>{stationPrompt(mission.id, spec.step)}</p>
           {stationBody()}
         </>
       )}

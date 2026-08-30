@@ -9,6 +9,14 @@ export interface UpdateEntry {
  */
 export const UPDATE_HISTORY: readonly UpdateEntry[] = [
   {
+    date: "2026-08-30",
+    title: "학습 화면 전체 리디자인",
+    details: [
+      "미션 진행, 자리 조각, 교환 전·후 장면을 한눈에 살펴보도록 화면을 다시 구성했어요.",
+      "0.4와 0.40의 표기를 보존하고, 피드백 초점과 오늘의 핵심 개념을 강화했어요.",
+    ],
+  },
+  {
     date: "2026-08-29",
     title: "첫 공개 배포",
     details: [

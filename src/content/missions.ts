@@ -33,6 +33,7 @@ export const MISSIONS: readonly DecimalMission[] = [
   {
     id: "decimal-tenths-01",
     starterModels: [{ ones: 0, tenths: 7, hundredths: 0, hundredthsValue: 70 }],
+    originalDisplays: ["0.7"],
     choices: [
       { id: "choice-0-7", display: "0.7", hundredthsValue: 70 },
       { id: "choice-0-70", display: "0.70", hundredthsValue: 70 },
@@ -51,6 +52,7 @@ export const MISSIONS: readonly DecimalMission[] = [
       { ones: 0, tenths: 10, hundredths: 0, hundredthsValue: 100 },
       { ones: 1, tenths: 0, hundredths: 0, hundredthsValue: 100 },
     ],
+    originalDisplays: ["0.1 × 10", "1"],
     choices: [
       { id: "choice-1", display: "1", hundredthsValue: 100 },
       { id: "choice-0-1", display: "0.1", hundredthsValue: 10 },
@@ -66,6 +68,7 @@ export const MISSIONS: readonly DecimalMission[] = [
   {
     id: "decimal-hundredths-03",
     starterModels: [{ ones: 0, tenths: 3, hundredths: 4, hundredthsValue: 34 }],
+    originalDisplays: ["0.34"],
     choices: [
       { id: "choice-0-34", display: "0.34", hundredthsValue: 34 },
       { id: "choice-0-43", display: "0.43", hundredthsValue: 43 },
@@ -84,6 +87,7 @@ export const MISSIONS: readonly DecimalMission[] = [
       { ones: 0, tenths: 7, hundredths: 0, hundredthsValue: 70 },
       { ones: 0, tenths: 6, hundredths: 5, hundredthsValue: 65 },
     ],
+    originalDisplays: ["0.7", "0.65"],
     choices: [
       { id: "ev-hundredths-70-65", display: "백분의 하나 조각으로 세면 70개와 65개예요. 70이 더 커요.", hundredthsValue: 70 },
       { id: "ev-tenths-first", display: "0.1 자리를 먼저 보면 7과 6이에요. 0.1이 하나 더 많은 쪽이 커요.", hundredthsValue: 70 },
@@ -101,6 +105,7 @@ export const MISSIONS: readonly DecimalMission[] = [
       { ones: 0, tenths: 4, hundredths: 0, hundredthsValue: 40 },
       { ones: 0, tenths: 4, hundredths: 0, hundredthsValue: 40 },
     ],
+    originalDisplays: ["0.4", "0.40"],
     choices: [
       { id: "ev-40-40", display: "둘 다 백분의 하나 조각 마흔 개예요.", hundredthsValue: 40 },
       { id: "ev-trailing-zero", display: "0.40의 끝에 붙은 0은 0.01 조각 0개라는 뜻이에요. 값은 그대로예요.", hundredthsValue: 40 },
@@ -119,6 +124,7 @@ export const MISSIONS: readonly DecimalMission[] = [
       { ones: 1, tenths: 0, hundredths: 2, hundredthsValue: 102 },
       { ones: 1, tenths: 2, hundredths: 0, hundredthsValue: 120 },
     ],
+    originalDisplays: ["1.2", "1.02", "1.20"],
     choices: [
       { id: "card-1-2", display: "1.2", hundredthsValue: 120 },
       { id: "card-1-02", display: "1.02", hundredthsValue: 102 },

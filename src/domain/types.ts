@@ -38,6 +38,8 @@ export interface DecimalChoice {
 export interface DecimalMission {
   readonly id: MissionId;
   readonly starterModels: readonly DecimalModel[];
+  /** 모형과 짝을 이루는 원래 표기. 뒤의 0도 학습 근거이므로 보존한다. */
+  readonly originalDisplays: readonly string[];
   readonly choices: readonly DecimalChoice[];
   readonly expectedValues: readonly number[];
   readonly acceptedActionIds: readonly string[];

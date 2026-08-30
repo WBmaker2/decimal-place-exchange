@@ -58,6 +58,13 @@ function missionRow(title: string) {
 }
 
 describe("교환 기록 화면", () => {
+  it("핵심 개념 takeaway와 다음 학습 행동을 보여 준다", () => {
+    render(<LearningReport state={runSession(CORRECT)} headingRef={createRef()} />);
+    expect(screen.getByRole("heading", { name: "오늘 발견한 것" })).toBeInTheDocument();
+    expect(screen.getByText("0.1 열 개는 1 한 개와 같은 값이에요.")).toBeInTheDocument();
+    expect(screen.getByText("다음에 해 볼 일")).toBeInTheDocument();
+  });
+
   it("여섯 미션의 최초 판단·근거·수정 결과를 보여 준다", () => {
     render(<LearningReport state={runSession(CORRECT)} headingRef={createRef()} />);
     const row = missionRow("0.1 조각 관찰하고 값 쓰기");

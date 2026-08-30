@@ -28,7 +28,7 @@ const PIECE_ARIA: Record<PieceKind, string> = {
 };
 
 /** 자리 조각의 모양. 크기·무늬·글자 라벨을 함께 쓰고 색만으로 구분하지 않는다(계획 §10). */
-function PieceVisual({ kind }: { readonly kind: PieceKind }) {
+export function PieceVisual({ kind }: { readonly kind: PieceKind }) {
   return <span aria-hidden="true" className={`piece piece--${kind}`}>{PIECE_TEXTS[kind]}</span>;
 }
 

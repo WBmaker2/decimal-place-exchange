@@ -85,6 +85,13 @@ export function validateContent(
     }
 
     if (mission.starterModels.length === 0) fail(`${label} starterModels가 비어 있습니다.`);
+    if (mission.originalDisplays.length !== mission.starterModels.length) {
+      fail(`${label} originalDisplays는 starterModels와 같은 개수여야 합니다.`);
+    }
+    for (const display of mission.originalDisplays) {
+      if (display.trim().length === 0) fail(`${label} 빈 원래 표기가 있습니다.`);
+      if (!isChildFriendlyCopy(display)) fail(`${label} 원래 표기에 기술 용어가 있습니다.`);
+    }
     for (const model of mission.starterModels) {
       if (!hasValidModelDigits(model)) {
         fail(`${label} 자릿수 규칙 위반: 교환 직전의 (0,10,0)만 10을 허용합니다. ${JSON.stringify(model)}`);

@@ -39,12 +39,16 @@ export function App() {
   const rootClasses = ["app-root", largeText ? "large-text" : "", reduceMotion ? "reduce-motion" : ""]
     .filter(Boolean)
     .join(" ");
-  const inSession = state.step !== "INTRO";
+  const showHeaderRestart = state.step !== "INTRO" && state.step !== "REPORT";
 
   return (
     <div className={rootClasses}>
+      <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
       <header className="app-header">
-        <p className="app-brand">소수 자리 교환소</p>
+        <div className="brand-lockup">
+          <p className="app-brand">소수 자리 교환소</p>
+          <span className="brand-caption">열 개씩 바꾸며 발견하는 자리값</span>
+        </div>
         <div className="app-header-tools">
           <AccessibilityToolbar
             largeText={largeText}
@@ -53,7 +57,7 @@ export function App() {
             onToggleReduceMotion={() => setReduceMotion((value) => !value)}
           />
           <UpdateHistoryButton onClick={() => setHistoryOpen(true)} />
-          {inSession && (
+          {showHeaderRestart && (
             <ActionButton variant="secondary" onClick={() => setRestartOpen(true)}>
               처음부터 다시 하기
             </ActionButton>
@@ -61,13 +65,13 @@ export function App() {
         </div>
       </header>
 
-      <ProgressSteps current={state.step} />
+      <ProgressSteps current={state.step} missionIndex={state.missionIndex} />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {state.step === "INTRO" && (
           <EntranceScreen onStart={() => dispatch({ type: "START" })} headingRef={headingRef} />
         )}
-        {inSession && state.step !== "REPORT" && (
+        {state.step !== "INTRO" && state.step !== "REPORT" && (
           <ExchangeWorkbench key={state.flowIndex} state={state} dispatch={dispatch} headingRef={headingRef} />
         )}
         {state.step === "REPORT" && <LearningReport state={state} headingRef={headingRef} dispatch={dispatch} />}

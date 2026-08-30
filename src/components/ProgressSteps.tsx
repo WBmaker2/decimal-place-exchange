@@ -11,15 +11,25 @@ export const STEP_LABELS: Readonly<Record<SessionStep, string>> = {
   REPORT: "기록",
 };
 
-export function ProgressSteps({ current }: { readonly current: SessionStep }) {
+export function ProgressSteps({ current, missionIndex = -1 }: { readonly current: SessionStep; readonly missionIndex?: number }) {
   const steps = Object.entries(STEP_LABELS) as readonly (readonly [SessionStep, string])[];
+  const currentMission = missionIndex >= 0 ? `현재 미션 ${missionIndex + 1}` : "현재 미션 없음";
   return (
-    <ol className="progress-steps" aria-label="학습 단계">
-      {steps.map(([step, label]) => (
-        <li key={step} aria-current={step === current ? "step" : undefined}>
-          <span aria-hidden="true">{step === current ? "▶" : "·"}</span> {label}
-        </li>
-      ))}
-    </ol>
+    <div className="progress-wrap">
+      <ol className={`progress-steps${current === "INTRO" ? " progress-steps--intro" : ""}`} aria-label="학습 단계" aria-describedby="progress-current-status">
+        {steps.map(([step, label], index) => (
+          <li
+            key={step}
+            aria-current={step === current ? "step" : undefined}
+            aria-label={`${index + 1}단계 ${label}${step === current ? `, ${currentMission}` : ""}`}
+          >
+            <span aria-hidden="true" className="progress-marker">{String(index + 1).padStart(2, "0")}</span>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ol>
+      {current === "INTRO" && <p className="progress-intro-summary">6개 미션을 차례로 살펴봐요.</p>}
+      <span id="progress-current-status" className="visually-hidden">{currentMission}, {STEP_LABELS[current]}</span>
+    </div>
   );
 }

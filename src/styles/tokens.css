@@ -1,29 +1,38 @@
-/* 밝은 교실용 라이트 모드 토큰(계획 §10). 다크 모드는 의도적으로 제공하지 않는다. */
+/* 밝은 교실용 라이트 모드 토큰. 다크 모드는 의도적으로 제공하지 않는다. */
 :root {
-  --color-bg: #fdf8ef;
+  --color-bg: #eff6ff;
   --color-surface: #ffffff;
-  --color-ink: #25313c;
-  --color-ink-soft: #55636f;
-  --color-brand: #2f5d50;
-  --color-brand-soft: #e3f0ea;
-  --color-accent: #e0a428;
-  --color-danger: #b3402f;
-  --color-ok: #2e7d4f;
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569;
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-brand-soft: #dbeafe;
+  --color-accent: #f59e0b;
+  --color-accent-ink: #422006;
+  --color-pink: #db2777;
+  --color-pink-soft: #fce7f3;
+  --color-danger: #b42318;
+  --color-ok: #15803d;
+  --color-border: #bfdbfe;
   --color-focus: #1d4ed8;
 
   /* 자리 조각은 색·크기·무늬·라벨로 함께 구분한다(색만으로 구분 금지). */
-  --piece-ones-bg: #2f5d50;
+  --piece-ones-bg: #2563eb;
   --piece-ones-ink: #ffffff;
-  --piece-tenths-bg: #f3c95f;
-  --piece-tenths-ink: #4a3a08;
-  --piece-hundredths-bg: #bcdcd2;
-  --piece-hundredths-ink: #1e3f35;
+  --piece-tenths-bg: #fcd34d;
+  --piece-tenths-ink: #422006;
+  --piece-hundredths-bg: #f9a8d4;
+  --piece-hundredths-ink: #500724;
 
   --font-body: 17px;
   --leading: 1.6;
-  --radius: 14px;
-  --shadow: 0 2px 10px rgba(37, 49, 60, 0.12);
+  --radius: 18px;
+  --radius-small: 10px;
+  --shadow: 0 8px 0 rgba(37, 99, 235, 0.1), 0 16px 32px rgba(15, 23, 42, 0.08);
+  --shadow-small: 0 3px 0 rgba(15, 23, 42, 0.08), 0 8px 18px rgba(15, 23, 42, 0.06);
   --focus-ring: 3px solid var(--color-focus);
+  --motion-fast: 150ms;
+  --motion-standard: 220ms;
 }
 
 .app-root.large-text {

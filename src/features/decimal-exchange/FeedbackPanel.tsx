@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { DecimalEvaluation, DecimalMission } from "../../domain/types";
 import { ActionButton } from "../../components/ActionButton";
 import { evidenceText } from "./evidenceCopy";
@@ -23,6 +24,7 @@ export function FeedbackPanel({
   onRetry,
   onContinue,
 }: FeedbackPanelProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const accepted = evaluation.accepted;
   const canRetry = mode === "feedback" && !accepted && attemptsUsed === 1;
   const heading = accepted
@@ -38,13 +40,22 @@ export function FeedbackPanel({
       ? `교환 전 ${evaluation.beforeValue} = 교환 후 ${evaluation.afterValue}`
       : null;
 
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!heading) return;
+    const reducedByApp = document.querySelector(".app-root")?.classList.contains("reduce-motion") ?? false;
+    const reducedByDevice = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    heading.focus();
+    heading.scrollIntoView?.({ block: "start", behavior: reducedByApp || reducedByDevice ? "auto" : "smooth" });
+  }, [evaluation, mode]);
+
   return (
     <div
       role="status"
       className={`feedback ${accepted ? "feedback--ok" : "feedback--retry"}`}
       aria-label="판정 결과"
     >
-      <p className="feedback-heading">{heading}</p>
+      <h2 ref={headingRef} tabIndex={-1} className="feedback-heading">{heading}</h2>
       {preservationLine && <p className="feedback-preservation">{preservationLine}</p>}
       {!accepted && mode === "feedback" && (
         <p className="feedback-guard">함께 볼 근거: {mission.misconceptionGuard}</p>
