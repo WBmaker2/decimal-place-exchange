@@ -10,11 +10,11 @@ export function stationPrompt(missionId: MissionId, step: SessionStep): string {
     case "decimal-one-02:EXCHANGE":
       return "0.1 조각 열 개를 모두 골라 큰 조각으로 바꿔요.";
     case "decimal-hundredths-03:WRITE":
-      return "궤짝 속 조각을 알맞은 자리 상자에 넣고, 값을 카드로 고르세요.";
+      return "먼저 조각을 골라 0.1 또는 0.01 자리에 놓고, 마지막에 값을 골라요.";
     case "decimal-compare-04:COMPARE":
-      return "두 값을 비교하고, 근거가 되는 말을 함께 골라요.";
+      return "두 값을 비교하고, 이유가 되는 말을 골라요.";
     case "decimal-zero-05:EQUIVALENCE":
-      return "두 표기를 비교하고, 근거가 되는 말을 함께 골라요.";
+      return "두 표기를 비교하고, 이유가 되는 말을 골라요.";
     case "decimal-mixed-06:EQUIVALENCE":
       return "값이 같은 두 카드를 찾고, 작은 값부터 순서대로 세워요.";
     default:

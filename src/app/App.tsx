@@ -47,7 +47,7 @@ export function App() {
       <header className="app-header">
         <div className="brand-lockup">
           <p className="app-brand">소수 자리 교환소</p>
-          <span className="brand-caption">열 개씩 바꾸며 발견하는 자리값</span>
+          <span className="brand-caption">열 개씩 바꾸며 숫자가 놓인 자리의 값을 살펴봐요</span>
         </div>
         <div className="app-header-tools">
           <AccessibilityToolbar

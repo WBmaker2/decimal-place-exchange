@@ -33,7 +33,7 @@ export function FeedbackPanel({
       ? "기록해 둔 단계예요"
       : attemptsUsed >= 2
         ? "두 번 살펴봤지만 확신이 어려워요."
-        : "아직이에요. 근거를 다시 확인해 볼까요?";
+        : "아직이에요. 조각과 값을 다시 맞춰 볼까요?";
 
   const preservationLine =
     accepted && evaluation.beforeValue === evaluation.afterValue && evaluation.evidenceKeys.includes("값-보존")
@@ -58,7 +58,7 @@ export function FeedbackPanel({
       <h2 ref={headingRef} tabIndex={-1} className="feedback-heading">{heading}</h2>
       {preservationLine && <p className="feedback-preservation">{preservationLine}</p>}
       {!accepted && mode === "feedback" && (
-        <p className="feedback-guard">함께 볼 근거: {mission.misconceptionGuard}</p>
+        <p className="feedback-guard"><strong>힌트</strong> {mission.misconceptionGuard}</p>
       )}
       <ul className="feedback-evidence">
         {evaluation.evidenceKeys.map((key) => (

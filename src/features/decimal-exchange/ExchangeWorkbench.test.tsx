@@ -127,10 +127,10 @@ describe("열 개 교환 단계(decimal-one-02 교환)", () => {
 });
 
 describe("소수로 쓰기 단계(decimal-hundredths-03)", () => {
-  it("궤짝의 조각을 자리 상자에 넣고 표기 카드를 고른다", async () => {
+  it("조각 상자의 조각을 자리 상자에 넣고 표기 카드를 고른다", async () => {
     const user = userEvent.setup();
     const { dispatch } = renderStation(stateAt(3));
-    const tray = screen.getByRole("group", { name: "조각 궤짝" });
+    const tray = screen.getByRole("group", { name: "조각 상자" });
     expect(within(tray).getAllByRole("button", { name: "0.1 조각" })).toHaveLength(3);
     expect(within(tray).getAllByRole("button", { name: "0.01 조각" })).toHaveLength(4);
 
@@ -158,10 +158,10 @@ describe("소수로 쓰기 단계(decimal-hundredths-03)", () => {
     );
   });
 
-  it("잘못 놓은 조각은 다시 궤짝으로 돌릴 수 있다", async () => {
+  it("잘못 놓은 조각은 다시 조각 상자로 돌릴 수 있다", async () => {
     const user = userEvent.setup();
     renderStation(stateAt(3));
-    const tray = screen.getByRole("group", { name: "조각 궤짝" });
+    const tray = screen.getByRole("group", { name: "조각 상자" });
     await user.click(within(tray).getAllByRole("button", { name: "0.01 조각" })[0]);
     await user.click(screen.getByRole("button", { name: "십분의 일 자리(0.1)에 놓기" }));
     const tenthsBox = screen.getByRole("group", { name: "십분의 일 자리 상자" });
@@ -183,7 +183,9 @@ describe("크기 비교 단계(decimal-compare-04)", () => {
   it("비교와 근거를 골라 제출하고, 오답에는 정답을 공개하지 않는다", async () => {
     const user = userEvent.setup();
     const { dispatch } = renderStation(stateAt(4));
-    await user.click(screen.getByRole("button", { name: "0.65가 더 커요" }));
+    expect(screen.getByRole("heading", { name: "1. 더 큰 값을 골라요" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "2. 근거(이유)를 골라요" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "더 큰 값: 0.65" }));
     await user.click(screen.getByRole("button", { name: /0.65는 숫자를 하나 더 쓰니/ }));
     await user.click(screen.getByRole("button", { name: "값 비교 확인" }));
     expect(dispatch).toHaveBeenCalledWith(
@@ -204,9 +206,10 @@ describe("크기 비교 단계(decimal-compare-04)", () => {
     });
     renderStation(wrongState);
     const feedback = screen.getByRole("status");
-    expect(feedback).toHaveTextContent("아직이에요");
-    expect(feedback).toHaveTextContent("백분의 하나 값");
-    expect(feedback).not.toHaveTextContent("0.7가 더 커요가 맞아요");
+    expect(feedback).toHaveTextContent("조각과 값을 다시 맞춰 볼까요?");
+    expect(feedback).toHaveTextContent("힌트");
+    expect(feedback).toHaveTextContent("0.01 조각");
+    expect(feedback).not.toHaveTextContent("더 큰 값: 0.7");
     expect(screen.getByRole("button", { name: "다시 해보기" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "넘어가고 기록에 남기기" })).toBeInTheDocument();
   });

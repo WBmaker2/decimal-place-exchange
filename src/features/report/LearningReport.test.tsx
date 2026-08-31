@@ -113,8 +113,8 @@ describe("교환 기록 화면", () => {
     }
     render(<LearningReport state={state} headingRef={createRef()} />);
     const row = missionRow("0.1 조각 관찰하고 값 쓰기");
-    expect(row).toHaveTextContent("판단 보류");
-    expect(row).toHaveTextContent("아직 확실하지 않아요");
+    expect(row).toHaveTextContent("다시 풀지 않고 다음으로 넘어갔어요.");
+    expect(row).not.toHaveTextContent("판단 보류");
   });
 
   it("점수와 순위를 만들지 않는다", () => {

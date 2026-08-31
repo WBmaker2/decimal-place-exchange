@@ -17,7 +17,7 @@ function kindOf(pieceId: string): Place {
   return pieceId.startsWith("t") ? "tenths" : "hundredths";
 }
 
-/** 소수로 쓰기 단계: 궤짝의 조각을 자리 상자에 넣고 표기 카드를 고른다. */
+/** 소수로 쓰기 단계: 조각 상자의 조각을 자리 상자에 넣고 표기 카드를 고른다. */
 export function ComposeStation({ mission, onSubmit }: ComposeStationProps) {
   const [placements, setPlacements] = useState<ReadonlyMap<string, Place>>(new Map());
   const [selectedPieceId, setSelectedPieceId] = useState<string | null>(null);
@@ -44,8 +44,8 @@ export function ComposeStation({ mission, onSubmit }: ComposeStationProps) {
 
   return (
     <div className="station-body">
-      <div role="group" aria-label="조각 궤짝" className="piece-tray">
-        <p className="piece-tray-label">조각 궤짝</p>
+      <div role="group" aria-label="조각 상자" className="piece-tray">
+        <p className="piece-tray-label">조각 상자</p>
         {unplaced.map((pieceId) => (
           <PieceButton
             key={pieceId}
@@ -54,9 +54,10 @@ export function ComposeStation({ mission, onSubmit }: ComposeStationProps) {
             onToggle={() => setSelectedPieceId((previous) => (previous === pieceId ? null : pieceId))}
           />
         ))}
-        {unplaced.length === 0 && <span className="piece-tray-empty">궤짝을 모두 비웠어요!</span>}
+        {unplaced.length === 0 && <span className="piece-tray-empty">조각 상자를 모두 비웠어요.</span>}
       </div>
 
+      <p className="phase-hint">조각을 먼저 고른 뒤, 놓을 자리를 눌러요.</p>
       <div className="place-targets" role="group" aria-label="조각을 놓을 자리">
         <ActionButton variant="secondary" disabled={selectedPieceId === null} onClick={() => placeSelected("tenths")}>
           십분의 일 자리(0.1)에 놓기

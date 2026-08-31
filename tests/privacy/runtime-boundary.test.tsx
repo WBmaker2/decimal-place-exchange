@@ -90,7 +90,7 @@ async function completeSession(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole("button", { name: "다음 단계로" }));
 
   // 소수로 쓰기: 0.1 세 개 + 0.01 네 개 배치 후 0.34
-  const tray = screen.getByRole("group", { name: "조각 궤짝" });
+  const tray = screen.getByRole("group", { name: "조각 상자" });
   for (let index = 0; index < 3; index += 1) {
     await user.click(within(tray).getAllByRole("button", { name: "0.1 조각" })[0]);
     await user.click(screen.getByRole("button", { name: "십분의 일 자리(0.1)에 놓기" }));
@@ -104,7 +104,7 @@ async function completeSession(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole("button", { name: "다음 단계로" }));
 
   // 비교: 0.7 > 0.65
-  await user.click(screen.getByRole("button", { name: "0.7가 더 커요" }));
+  await user.click(screen.getByRole("button", { name: "더 큰 값: 0.7" }));
   await user.click(screen.getByRole("button", { name: /백분의 하나 조각으로 세면 70개와 65개/ }));
   await user.click(screen.getByRole("button", { name: "값 비교 확인" }));
   await user.click(screen.getByRole("button", { name: "다음 단계로" }));

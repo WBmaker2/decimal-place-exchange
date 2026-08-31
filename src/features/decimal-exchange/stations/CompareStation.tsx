@@ -22,10 +22,11 @@ export function CompareStation({ mission, onSubmit }: CompareStationProps) {
   const [evidenceIds, setEvidenceIds] = useState<ReadonlySet<string>>(new Set());
 
   const options: readonly RelationOption[] = [
-    { comparison: "greater", label: `${mission.originalDisplays[0] ?? formatDecimal(left.hundredthsValue)}가 더 커요` },
-    { comparison: "less", label: `${mission.originalDisplays[1] ?? formatDecimal(right.hundredthsValue)}가 더 커요` },
+    { comparison: "greater", label: `더 큰 값: ${mission.originalDisplays[0] ?? formatDecimal(left.hundredthsValue)}` },
+    { comparison: "less", label: `더 큰 값: ${mission.originalDisplays[1] ?? formatDecimal(right.hundredthsValue)}` },
     { comparison: "equal", label: "둘은 같아요" },
   ];
+  const relationHeading = mission.id === "decimal-zero-05" ? "1. 같은지 골라요" : "1. 더 큰 값을 골라요";
 
   const toggleEvidence = (choiceId: string) => {
     setEvidenceIds((previous) => {
@@ -49,42 +50,48 @@ export function CompareStation({ mission, onSubmit }: CompareStationProps) {
         ))}
       </div>
 
-      <div role="group" aria-label="크기 비교" className="relation-options">
-        {options.map((option) => (
-          <ActionButton
-            key={option.comparison}
-            variant="secondary"
-            aria-pressed={comparison === option.comparison}
-            onClick={() => setComparison(option.comparison)}
-          >
-            {option.label}
-            {comparison === option.comparison && (
-              <span className="selected-badge" aria-hidden="true">
-                ✓ 선택됨
-              </span>
-            )}
-          </ActionButton>
-        ))}
-      </div>
+      <section className="choice-section" aria-labelledby="relation-choice-heading">
+        <h2 id="relation-choice-heading" className="choice-section-label">{relationHeading}</h2>
+        <div role="group" aria-label="크기 비교" className="relation-options">
+          {options.map((option) => (
+            <ActionButton
+              key={option.comparison}
+              variant="secondary"
+              aria-pressed={comparison === option.comparison}
+              onClick={() => setComparison(option.comparison)}
+            >
+              {option.label}
+              {comparison === option.comparison && (
+                <span className="selected-badge" aria-hidden="true">
+                  ✓ 선택됨
+                </span>
+              )}
+            </ActionButton>
+          ))}
+        </div>
+      </section>
 
-      <div role="group" aria-label="근거 고르기" className="evidence-options">
-        {mission.choices.map((choice) => (
-          <ActionButton
-            key={choice.id}
-            variant="secondary"
-            className="evidence-option"
-            aria-pressed={evidenceIds.has(choice.id)}
-            onClick={() => toggleEvidence(choice.id)}
-          >
-            {choice.display}
-            {evidenceIds.has(choice.id) && (
-              <span className="selected-badge" aria-hidden="true">
-                ✓ 선택됨
-              </span>
-            )}
-          </ActionButton>
-        ))}
-      </div>
+      <section className="choice-section" aria-labelledby="evidence-choice-heading">
+        <h2 id="evidence-choice-heading" className="choice-section-label">2. 근거(이유)를 골라요</h2>
+        <div role="group" aria-label="근거 고르기" className="evidence-options">
+          {mission.choices.map((choice) => (
+            <ActionButton
+              key={choice.id}
+              variant="secondary"
+              className="evidence-option"
+              aria-pressed={evidenceIds.has(choice.id)}
+              onClick={() => toggleEvidence(choice.id)}
+            >
+              {choice.display}
+              {evidenceIds.has(choice.id) && (
+                <span className="selected-badge" aria-hidden="true">
+                  ✓ 선택됨
+                </span>
+              )}
+            </ActionButton>
+          ))}
+        </div>
+      </section>
 
       <ActionButton
         variant="primary"

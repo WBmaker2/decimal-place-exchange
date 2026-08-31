@@ -42,7 +42,7 @@ function outcomeText(record: MissionRecord): string {
   if (first.result.status === "accepted") {
     return attempts >= 2 ? "다시 도전에서 맞혔어요." : "바로 맞혔어요!";
   }
-  return "판단 보류 — 아직 확실하지 않아요.";
+  return "다시 풀지 않고 다음으로 넘어갔어요.";
 }
 
 function firstJudgementText(record: MissionRecord): string {

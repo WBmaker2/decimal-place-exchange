@@ -59,7 +59,7 @@ test("0.34를 0.1 세 개와 0.01 네 개로 구성한다", async ({ page }) => 
   await advance(page);
 
   // 쓰기
-  const tray = page.getByRole("group", { name: "조각 궤짝" });
+  const tray = page.getByRole("group", { name: "조각 상자" });
   for (let index = 0; index < 3; index += 1) {
     await tray.getByRole("button", { name: "0.1 조각" }).first().click();
     await page.getByRole("button", { name: "십분의 일 자리(0.1)에 놓기" }).click();
@@ -98,7 +98,7 @@ async function completeCompareAndEquivalence(page: Page) {
   for (const piece of await pieces.all()) await piece.click();
   await page.getByRole("button", { name: "열 개 교환하기" }).click({ force: true });
   await advance(page);
-  const tray = page.getByRole("group", { name: "조각 궤짝" });
+  const tray = page.getByRole("group", { name: "조각 상자" });
   for (let index = 0; index < 3; index += 1) {
     await tray.getByRole("button", { name: "0.1 조각" }).first().click();
     await page.getByRole("button", { name: "십분의 일 자리(0.1)에 놓기" }).click();
@@ -112,12 +112,12 @@ async function completeCompareAndEquivalence(page: Page) {
   await advance(page);
 
   // 비교: 자릿수 오개념으로 먼저 오답 → 수정 기회로 정답
-  await page.getByRole("button", { name: "0.65가 더 커요" }).click();
+  await page.getByRole("button", { name: "더 큰 값: 0.65" }).click();
   await page.getByRole("button", { name: /0.65는 숫자를 하나 더 쓰니/ }).click();
   await page.getByRole("button", { name: "값 비교 확인" }).click({ force: true });
   await expect(page.getByRole("status")).toContainText("아직이에요");
   await page.getByRole("button", { name: "다시 해보기" }).click();
-  await page.getByRole("button", { name: "0.7가 더 커요" }).click();
+  await page.getByRole("button", { name: "더 큰 값: 0.7" }).click();
   await page.getByRole("button", { name: /백분의 하나 조각으로 세면 70개와 65개/ }).click();
   await page.getByRole("button", { name: "값 비교 확인" }).click({ force: true });
   await advance(page);

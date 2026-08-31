@@ -44,7 +44,7 @@ export const MISSIONS: readonly DecimalMission[] = [
     acceptedActionIds: ["choice-0-7", "choice-0-70"],
     sourceNote: "계획 문서(2026-08-28) §4.1. 0.1 조각 일곱 개를 0.7로 읽는 표준 자리값 모형. 교사 검수 대기.",
     reviewStatus: "approved",
-    misconceptionGuard: "0.07(백분의 일 일곱 개)과 0.7을 혼동하지 않도록, 조각이 놓인 자리 상자 위치를 함께 확인하게 한다.",
+    misconceptionGuard: "0.07은 백분의 일 조각 7개이고, 0.7은 십분의 일 조각 7개예요. 자리 상자와 조각 개수를 다시 확인해 보세요.",
   },
   {
     id: "decimal-one-02",
@@ -63,7 +63,7 @@ export const MISSIONS: readonly DecimalMission[] = [
     acceptedActionIds: ["choice-1", "exchange-tenths-to-ones"],
     sourceNote: "계획 문서 §4.1. 0.1 열 개를 1 한 개로 교환하고 교환 전후 값 100이 보존됨을 확인한다. 교사 검수 대기.",
     reviewStatus: "approved",
-    misconceptionGuard: "0.10을 1과 같다고 보는 자릿수 오개념을 백분의 하나 값(10과 100) 비교로 잡아 준다.",
+    misconceptionGuard: "0.1 조각 열 개와 1 조각 한 개는 같은 값이에요. 0.01 조각으로 바꿔 세어 보세요.",
   },
   {
     id: "decimal-hundredths-03",
@@ -79,7 +79,7 @@ export const MISSIONS: readonly DecimalMission[] = [
     acceptedActionIds: ["choice-0-34"],
     sourceNote: "계획 문서 §4.1. 0.1 세 개와 0.01 네 개의 자리 배치와 표기 일치를 확인한다. 교사 검수 대기.",
     reviewStatus: "approved",
-    misconceptionGuard: "0.1 개수와 0.01 개수의 순서를 뒤집어 0.43으로 읽는 오개념을 자리 상자 위치 확인으로 잡아 준다.",
+    misconceptionGuard: "0.1 조각은 십분의 일 자리에, 0.01 조각은 백분의 일 자리에 놓아요. 조각 개수와 카드를 다시 맞춰 보세요.",
   },
   {
     id: "decimal-compare-04",
@@ -97,7 +97,7 @@ export const MISSIONS: readonly DecimalMission[] = [
     acceptedActionIds: ["ev-hundredths-70-65", "ev-tenths-first"],
     sourceNote: "계획 문서 §4.1. 0.7과 0.65 비교(70 대 65)에 자리 근거를 고르고, 자릿수 오개념 선택지를 함께 제시한다. 교사 검수 대기.",
     reviewStatus: "approved",
-    misconceptionGuard: "소수 둘째 자리 숫자가 있어서 커 보이는 오개념을 백분의 하나 값 비교(70과 65)로 잡아 준다.",
+    misconceptionGuard: "0.7은 0.01 조각 70개, 0.65는 65개예요. 어느 쪽 조각이 더 많은지 다시 비교해 보세요.",
   },
   {
     id: "decimal-zero-05",
@@ -115,7 +115,7 @@ export const MISSIONS: readonly DecimalMission[] = [
     acceptedActionIds: ["ev-40-40", "ev-trailing-zero"],
     sourceNote: "계획 문서 §4.1. 0.4와 0.40이 백분의 하나 값 40으로 같음을 다룬다. 교사 검수 대기.",
     reviewStatus: "approved",
-    misconceptionGuard: "뒤에 0이 붙으면 커진다는 오개념을 백분의 하나 값 40 동일로 잡아 준다.",
+    misconceptionGuard: "0.4와 0.40은 모두 0.01 조각 40개예요. 끝의 0이 값의 크기를 바꾸는지 다시 살펴보세요.",
   },
   {
     id: "decimal-mixed-06",
@@ -138,7 +138,7 @@ export const MISSIONS: readonly DecimalMission[] = [
     ],
     sourceNote: "계획 문서 §4.1. 1.02 < 1.2 = 1.20 순서와 같은 값 짝을 자리 근거로 확인한다. 1.2와 1.20은 어떤 것을 먼저 써도 인정한다. 교사 검수 대기.",
     reviewStatus: "approved",
-    misconceptionGuard: "1.02를 1.2보다 크게 읽는 오개념을 백분의 하나 값(102와 120) 비교로 잡아 준다.",
+    misconceptionGuard: "같은 값인 카드는 0.01 조각 개수가 같아요. 먼저 같은 개수 두 장을 찾아 보세요.",
   },
 ];
 

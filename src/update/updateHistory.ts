@@ -9,6 +9,14 @@ export interface UpdateEntry {
  */
 export const UPDATE_HISTORY: readonly UpdateEntry[] = [
   {
+    date: "2026-08-31",
+    title: "어린이용 안내 다듬기",
+    details: [
+      "오답 힌트를 짧고 직접적인 말로 바꾸고, 조각 상자와 비교 선택의 순서를 더 쉽게 찾도록 했어요.",
+      "비교 단계에 크기·근거 라벨을 보이고, 소수로 쓰기 단계의 조각 배치 순서를 안내해요.",
+    ],
+  },
+  {
     date: "2026-08-30",
     title: "학습 화면 전체 리디자인",
     details: [

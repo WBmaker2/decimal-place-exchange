@@ -70,6 +70,8 @@
 .model-card .place-box { min-width: 0; flex: 1 1 80px; }
 .model-display { margin: 14px 0 0; color: var(--color-brand-dark); }
 .relation-options .action-button, .evidence-options .action-button { flex: 1 1 180px; text-align: left; }
+.choice-section { display: grid; gap: 10px; }
+.choice-section-label { margin: 0; color: var(--color-ink-soft); font-size: 1rem; letter-spacing: -0.02em; }
 .evidence-option { min-height: 56px; }
 .phase-hint { margin: 0; color: var(--color-ink-soft); font-size: 0.9rem; }
 .order-panel { padding: 14px; border-left: 5px solid var(--color-pink); border-radius: var(--radius-small); background: var(--color-pink-soft); }

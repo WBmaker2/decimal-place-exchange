@@ -37,7 +37,7 @@ test("키보드만으로 조각 선택·교환·표기 선택을 완료한다", 
   await pressOn(page, page.getByRole("button", { name: "다음 단계로" }), "Enter");
 
   // 소수로 쓰기: 조각 배치와 표기 선택도 키보드로
-  const tray = page.getByRole("group", { name: "조각 궤짝" });
+  const tray = page.getByRole("group", { name: "조각 상자" });
   for (let index = 0; index < 3; index += 1) {
     await pressOn(page, tray.getByRole("button", { name: "0.1 조각" }).first(), "Enter");
     await pressOn(page, page.getByRole("button", { name: "십분의 일 자리(0.1)에 놓기" }), "Enter");
@@ -51,7 +51,7 @@ test("키보드만으로 조각 선택·교환·표기 선택을 완료한다", 
   await pressOn(page, page.getByRole("button", { name: "다음 단계로" }), "Enter");
 
   // 비교 근거 선택도 키보드로
-  await pressOn(page, page.getByRole("button", { name: "0.7가 더 커요" }), "Enter");
+  await pressOn(page, page.getByRole("button", { name: "더 큰 값: 0.7" }), "Enter");
   await pressOn(page, page.getByRole("button", { name: /백분의 하나 조각으로 세면 70개와 65개/ }), "Enter");
   await expect(page.getByRole("button", { name: "값 비교 확인" })).toBeEnabled();
   await pressOn(page, page.getByRole("button", { name: "값 비교 확인" }), "Enter");
