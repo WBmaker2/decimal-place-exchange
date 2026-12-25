@@ -13,7 +13,7 @@ Method: dual-agent (A: `01a050e9-73e2-7e52-9d61-4fee9e55c776` · B: `01a050e9-74
 - detector CLI는 다음 명령을 정확히 1회 실행했습니다.
 
 ```text
-node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json src/app src/components src/features src/accessibility src/main.tsx
+node ~/.codex/skills/impeccable/scripts/detect.mjs --json src/app src/components src/features src/accessibility src/main.tsx
 ```
 
 - detector exit status: 0

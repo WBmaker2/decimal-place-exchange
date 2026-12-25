@@ -2,7 +2,7 @@
 
 > 상태: **구현·검증 완료 (커밋·배포 전)**
 >
-> 2026-08-30 현재 프로젝트 규칙·초기 감사·디자인 시스템 검색·코드 리디자인·자동/브라우저 검증을 완료했습니다. 사용자가 `/Users/kimhongnyeon/.agents/skills/ui-ux-pro-max/SKILL.md`를 명시적으로 호출해 해당 Skill 전체 문서를 읽었고, Python 검색 결과를 제품 제약과 대조해 `design-system/MASTER.md`에 확정했습니다. 커밋·푸시·배포·HVC 등록은 별도 승인 전까지 하지 않습니다.
+> 2026-08-30 현재 프로젝트 규칙·초기 감사·디자인 시스템 검색·코드 리디자인·자동/브라우저 검증을 완료했습니다. 사용자가 `~/.agents/skills/ui-ux-pro-max/SKILL.md`를 명시적으로 호출해 해당 Skill 전체 문서를 읽었고, Python 검색 결과를 제품 제약과 대조해 `design-system/MASTER.md`에 확정했습니다. 커밋·푸시·배포·HVC 등록은 별도 승인 전까지 하지 않습니다.
 
 ## 1. 요청과 목표
 
@@ -80,7 +80,7 @@ flowchart LR
 브라우저·자동 증거:
 
 - Assessment A/B를 독립 `gpt-5.6-luna` 에이전트로 수행했습니다. A는 설계 평가, B는 detector·브라우저 증거를 맡았습니다.
-- detector CLI는 `node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json src/app src/components src/features src/accessibility src/main.tsx` 1회 실행, exit 0, JSON finding 0건입니다.
+- detector CLI는 `node ~/.codex/skills/impeccable/scripts/detect.mjs --json src/app src/components src/features src/accessibility src/main.tsx` 1회 실행, exit 0, JSON finding 0건입니다.
 - 브라우저는 `http://127.0.0.1:4173/`에서 입구부터 기록까지 확인했고, 콘솔 오류·경고·실패 요청은 0건이었습니다.
 - detector overlay는 베이지 배경 1건을 표시했지만 `PRODUCT.md`와 `src/styles/tokens.css`가 밝은 교실용 라이트 모드를 명시하므로 false positive/의도된 제약으로 분리했습니다.
 - 초기 320×800 기준선에서는 가로 넘침은 없었지만 자동 스크롤 뒤 핵심 제출 버튼이 y=736 부근에 내려가고 제목이 상단 밖에 놓였습니다. 구현 후 제목 `scroll-margin`, 모바일 진행 요약, CTA 우선순위를 보정했고 최종 320/375/768/1280 점검은 §10과 진행 보고서에 기록했습니다.
@@ -204,11 +204,11 @@ git diff --check
 
 | 역할 | 런타임 상태 | 실제 `SKILL.md` 경로 | 읽은 내용/시점 |
 |---|---|---|---|
-| 상위 오케스트레이터 | available, 사용 중 | `/Users/kimhongnyeon/.codex/skills/education-webapp-redesign/SKILL.md` | 전체 지침을 읽고 2026-08-30 실행 |
-| 검수자 | available | `/Users/kimhongnyeon/.codex/skills/impeccable/SKILL.md` 및 동일한 `/Users/kimhongnyeon/.agents/skills/impeccable/SKILL.md` | 전체 문서와 `reference/init.md`, `new-work.md`, `critique.md`, `audit.md`를 읽음. A/B 독립 평가 실행 |
-| 디자인 시스템 설계자 | **available, 사용자 명시 호출로 사용 중** | `/Users/kimhongnyeon/.agents/skills/ui-ux-pro-max/SKILL.md` | 739줄 전체를 2026-08-30에 읽음. Python 3.14.7 확인, design-system 1회 + off-topic 재검색 1회, typography/color/ux 2회씩, product/react 보완 검색. 결과를 `design-system/MASTER.md`에 제품 제약과 함께 기록 |
-| 기존 코드 구현자 | available, 적용 완료 | `/Users/kimhongnyeon/.codex/skills/redesign-existing-projects/SKILL.md` 및 동일한 `/Users/kimhongnyeon/.agents/skills/redesign-existing-projects/SKILL.md` | 전체 문서를 읽고 기존 구조·콘텐츠·판정 계약 위에 리디자인 구현 |
-| Asset Designer | available, 미사용 | `/Users/kimhongnyeon/.codex/skills/.system/imagegen/SKILL.md` 및 `/Users/kimhongnyeon/.codex/skills/imagegen/SKILL.md` | 두 런타임 문서와 `education-webapp-redesign/references/asset-safety.md` 전체를 읽음. 기존 자산이 적합해 생성하지 않음 |
+| 상위 오케스트레이터 | available, 사용 중 | `~/.codex/skills/education-webapp-redesign/SKILL.md` | 전체 지침을 읽고 2026-08-30 실행 |
+| 검수자 | available | `~/.codex/skills/impeccable/SKILL.md` 및 동일한 `~/.agents/skills/impeccable/SKILL.md` | 전체 문서와 `reference/init.md`, `new-work.md`, `critique.md`, `audit.md`를 읽음. A/B 독립 평가 실행 |
+| 디자인 시스템 설계자 | **available, 사용자 명시 호출로 사용 중** | `~/.agents/skills/ui-ux-pro-max/SKILL.md` | 739줄 전체를 2026-08-30에 읽음. Python 3.14.7 확인, design-system 1회 + off-topic 재검색 1회, typography/color/ux 2회씩, product/react 보완 검색. 결과를 `design-system/MASTER.md`에 제품 제약과 함께 기록 |
+| 기존 코드 구현자 | available, 적용 완료 | `~/.codex/skills/redesign-existing-projects/SKILL.md` 및 동일한 `~/.agents/skills/redesign-existing-projects/SKILL.md` | 전체 문서를 읽고 기존 구조·콘텐츠·판정 계약 위에 리디자인 구현 |
+| Asset Designer | available, 미사용 | `~/.codex/skills/.system/imagegen/SKILL.md` 및 `~/.codex/skills/imagegen/SKILL.md` | 두 런타임 문서와 `education-webapp-redesign/references/asset-safety.md` 전체를 읽음. 기존 자산이 적합해 생성하지 않음 |
 
 Impeccable Assessment A/B는 현재 세션에서 subagent 도구가 제공되어 `gpt-5.6-luna` 두 개로 병렬 실행했습니다. `$ui-ux-pro-max`는 사용자가 정확한 파일 경로로 명시 호출해 전체 문서를 읽고 검색을 수행했습니다. 기존 `design-system/default/MASTER.md`는 첫 검색의 기술 제품 결과를 보존하는 원본이며, 제품 적용 기준은 루트 `design-system/MASTER.md`입니다.
 

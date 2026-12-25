@@ -4,7 +4,7 @@
 상태: 디자인 시스템 반영 완료, 기존 자산 유지·새 생성 보류
 원칙: 원본 보존, 일반 개념 자산만 이미지 생성 후보, 사실·정체성·출처 자산은 자동 교체 금지
 
-자산 안전 기준은 상위 Skill과 같은 디렉터리의 `/Users/kimhongnyeon/.codex/skills/education-webapp-redesign/references/asset-safety.md`를 읽어 적용했습니다. `$ui-ux-pro-max` 디자인 시스템을 확정한 뒤에도 기존 일러스트가 교환소 맥락·해상도·안전 기준을 충족해 새 이미지 생성은 수행하지 않습니다.
+자산 안전 기준은 상위 Skill과 같은 디렉터리의 `~/.codex/skills/education-webapp-redesign/references/asset-safety.md`를 읽어 적용했습니다. `$ui-ux-pro-max` 디자인 시스템을 확정한 뒤에도 기존 일러스트가 교환소 맥락·해상도·안전 기준을 충족해 새 이미지 생성은 수행하지 않습니다.
 
 | 원본 | 화면·역할 | 판정 | 새 파일 | 이유 | 접근성 | 상태 | 롤백 |
 |---|---|---|---|---|---|---|---|

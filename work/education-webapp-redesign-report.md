@@ -12,7 +12,7 @@
 - `work/education-webapp-redesign-audit.md`에 25/40 기준선, P1/P2, 인지 부하·정서적 여정·persona 관찰을 기록했습니다.
 - `work/education-webapp-redesign-assets.md`에 기존 자산 4개의 사용처·판정·접근성·롤백을 기록했습니다.
 - 감사 브라우저의 임시 `.playwright-mcp/`는 `/private/tmp/decimal-place-exchange-critique-playwright-20260830/`로 이동했습니다.
-- 사용자가 명시한 `/Users/kimhongnyeon/.agents/skills/ui-ux-pro-max/SKILL.md` 739줄을 읽고, Python 3.14.7 기반 검색 결과를 제품 제약과 대조했습니다.
+- 사용자가 명시한 `~/.agents/skills/ui-ux-pro-max/SKILL.md` 739줄을 읽고, Python 3.14.7 기반 검색 결과를 제품 제약과 대조했습니다.
 - 교육용 Claymorphism/block-based 디자인 기준과 라이트 색상·한국어 가독성·React 접근성 규칙을 `design-system/MASTER.md`에 기록했습니다.
 - 테스트를 먼저 보강한 뒤 입구·진행 셸·교환 장면·피드백·결과 화면을 기존 reducer/판정 계약 위에 구현했습니다.
 - `0.4`/`0.40` 원래 표기, 10개 조각 교환 전후 모형, 제출 후 피드백 포커스, 순서 짝 요약, 결과 takeaway, 실제 `ErrorBoundary` 연결을 반영했습니다.
@@ -29,7 +29,7 @@
 
 ## 검증 증거
 
-- `$impeccable` detector: `node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json src/app src/components src/features src/accessibility src/main.tsx` 실행, exit 0, finding 0건.
+- `$impeccable` detector: `node ~/.codex/skills/impeccable/scripts/detect.mjs --json src/app src/components src/features src/accessibility src/main.tsx` 실행, exit 0, finding 0건.
 - `npm run test:run`: 13개 파일, 158개 테스트 통과.
 - `npm run test:a11y`: axe 6개 통과. jsdom의 canvas `getContext` 미구현 stderr는 발생했지만 테스트 결과는 6/6 통과이며 실제 보조공학 승인으로 표현하지 않습니다.
 - `npm run build`: Vite production build 통과.
